@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dabur Products</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f9f9f9;
+        }
+        header {
+            background-color: #e65855;
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+        }
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 20px auto;
+        }
+        h2 {
+            color: #4a7c59;
+        }
+        .products {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+        .product-card {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            width: 250px;
+            text-align: center;
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+        .product-card:hover {
+            transform: scale(1.05);
+        }
+        .product-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .product-card h3 {
+            margin: 10px 0;
+        }
+        .product-card p {
+            padding: 0 10px 10px 10px;
+            color: #555;
+        }
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #4a7c59;
+            color: white;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Welcome to Dabur Products</h1>
+    <p>Explore Our Products and More</p>
+</header>
+
+<div class="container">
+    <h2>Our Products</h2>
+    <div class="products">
+        <!-- Product 1 -->
+        <div class="product-card">
+            <img src="C:\Users\Naitik Pal\Desktop\ab.JPG" alt="Product 1">
+            <h3>Product 1</h3>
+            <p>Description of Product 1. Natural and effective for your health.</p>
+        </div>
+        <!-- Product 2 -->
+        <div class="product-card">
+            <img src="C:\Users\Naitik Pal\Desktop\abc.JPG" alt="Product 2">
+            <h3>Product 2</h3>
+            <p>Description of Product 2. Made from pure Ayurvedic ingredients.</p>
+        </div>
+        <!-- Product 3 -->
+        <div class="product-card">
+            <img src="C:\Users\Naitik Pal\Desktop\abcd.JPG" alt="Product 3">
+            <h3>Product 3</h3>
+            <p>Description of Product 3. Trusted by millions worldwide.</p>
+        </div>
+        <!-- Add more products as needed -->
+    </div>
+</div>
+
+<footer>
+    <p>&copy; 2025 Dabur. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

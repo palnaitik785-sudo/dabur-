@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dabur - World's Leading Ayurveda Company</title>
+    <style>
+        /* CSS Reset and Variables */
+        :root {
+            --primary-color: #e65855;
+            --secondary-color: #4a7c59;
+            --accent-color: #d1a272;
+            --dark-color: #333;
+            --light-color: #f8f9fa;
+            --text-color: #444;
+            --border-radius: 4px;
+            --transition: all 0.3s ease;
+            --box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lato', 'PT Sans', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #fff;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: #d44a47;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--dark-color);
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            font-size: 1.1rem;
+            color: var(--text-color);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: var(--box-shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo img {
+            height: 50px;
+        }
+
+        .nav-menu {
+            display: flex;
+        }
+
+        .nav-item {
+            position: relative;
+            margin: 0 15px;
+        }
+
+        .nav-link {
+            font-weight: 600;
+            padding: 10px 0;
+            color: var(--dark-color);
+        }
+
+        .nav-link:hover {
+            color: var(--primary-color);
+        }
+
+        .dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: white;
+            box-shadow: var(--box-shadow);
+            border-radius: var(--border-radius);
+            min-width: 250px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: var(--transition);
+            z-index: 100;
+        }
+
+        .nav-item:hover .dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-item {
+            padding: 12px 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .dropdown-item:last-child {
+            border-bottom: none;
+        }
+
+        .dropdown-item:hover {
+            background-color: #f9f9f9;
+            color: var(--primary-color);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+        }
+
+        .search-btn, .region-btn {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            margin-left: 15px;
+            cursor: pointer;
+            color: var(--dark-color);
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://www.dabur.com/Banner/413/image-thumb__413__portalCarousel/Three%20wish.5a82e2b1.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 150px 0;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        /* About Section */
+        .about {
+            background-color: var(--light-color);
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            color: var(--dark-color);
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: block;
+        }
+
+        .stat-text {
+            font-size: 0.9rem;
+            color: var(--text-color);
+        }
+
+        .about-image {
+            flex: 1;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+        }
+
+        /* Brands Section */
+        .brands-slider {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .brands-container {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .brand-slide {
+            min-width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .brand-image {
+            flex: 1;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+        }
+
+        .brand-content {
+            flex: 1;
+        }
+
+        .brand-content h3 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: var(--dark-color);
+        }
+
+        .brand-content p {
+            margin-bottom: 20px;
+        }
+
+        .slider-nav {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #ddd;
+            margin: 0 5px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .slider-dot.active {
+            background-color: var(--primary-color);
+        }
+
+        /* Ayurveda Section */
+        .ayurveda {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        .ayurveda-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .ayurveda-text {
+            flex: 1;
+        }
+
+        .ayurveda-text h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+
+        .ayurveda-text p {
+            margin-bottom: 20px;
+        }
+
+        .ayurveda-image {
+            flex: 1;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+        }
+
+        /* Sustainability Section */
+        .sustainability {
+            background-color: var(--light-color);
+        }
+
+        .sustainability-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .sustainability-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+        }
+
+        .sustainability-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .sustainability-img {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .sustainability-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .sustainability-card:hover .sustainability-img img {
+            transform: scale(1.1);
+        }
+
+        .sustainability-content {
+            padding: 20px;
+        }
+
+        .sustainability-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--dark-color);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 60px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--accent-color);
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-color);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .about-content, .ayurveda-content, .brand-slide {
+                flex-direction: column;
+            }
+            
+            .sustainability-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-toggle {
+                display: block;
+            }
+            
+            .nav-menu {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background-color: white;
+                flex-direction: column;
+                transition: var(--transition);
+                padding: 20px;
+                box-shadow: var(--box-shadow);
+            }
+            
+            .nav-menu.active {
+                left: 0;
+            }
+            
+            .nav-item {
+                margin: 10px 0;
+            }
+            
+            .dropdown {
+                position: static;
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                box-shadow: none;
+                display: none;
+            }
+            
+            .nav-item:hover .dropdown {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .section {
+                padding: 60px 0;
+            }
+            
+            .about-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .sustainability-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero {
+                padding: 100px 0;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <a href="/">
+                    <img src="https://www.dabur.com/static/images/android-icon-72x72.png" alt="Dabur Logo">
+                </a>
+            </div>
+            
+            <nav class="nav-menu">
+                <div class="nav-item">
+                    <a href="#" class="nav-link">About Us</a>
+                    <div class="dropdown">
+                        <a href="#" class="dropdown-item">Who We Are</a>
+                        <a href="#" class="dropdown-item">Our Vision & Mission</a>
+                        <a href="#" class="dropdown-item">Our Story</a>
+                        <a href="#" class="dropdown-item">Our Leadership</a>
+                    </div>
+                </div>
+                <div class="nav-item">
+                    <a href="#" class="nav-link">Our Brands</a>
+                    <div class="dropdown">
+                        <a href="#" class="dropdown-item">Oral Care</a>
+                        <a href="#" class="dropdown-item">Hair Care</a>
+                        <a href="#" class="dropdown-item">Health Supplements</a>
+                        <a href="#" class="dropdown-item">Foods</a>
+                        <a href="#" class="dropdown-item">Skin Care</a>
+                    </div>
+                </div>
+                <div class="nav-item">
+                    <a href="#" class="nav-link">Investors</a>
+                    <div class="dropdown">
+                        <a href="#" class="dropdown-item">Share Information</a>
+                        <a href="#" class="dropdown-item">Financial Information</a>
+                        <a href="#" class="dropdown-item">Corporate Governance</a>
+                    </div>
+                </div>
+                <div class="nav-item">
+                    <a href="#" class="nav-link">Newsroom</a>
+                </div>
+                <div class="nav-item">
+                    <a href="#" class="nav-link">Ayurveda & You</a>
+                </div>
+                <div class="nav-item">
+                    <a href="#" class="nav-link">Sustainability</a>
+                </div>
+                <div class="nav-item">
+                    <a href="#" class="nav-link">Join Us</a>
+                </div>
+                <div class="nav-item">
+                    <a href="#" class="nav-link">Support</a>
+                </div>
+            </nav>
+            
+            <div class="header-actions">
+                <button class="search-btn">🔍</button>
+                <button class="region-btn">🌐</button>
+                <button class="mobile-toggle">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>World's Leading Ayurveda Company</h1>
+                <p>Bringing together the gentle touch of nature and Ayurveda's wisdom for over 140 years</p>
+                <a href="produts.html" class="btn">Explore Our Products</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>About Dabur</h2>
+                    <p>Dabur India Limited is a leading Indian consumer goods company with interests in Hair Care, Oral Care, Health Care, Skin Care, Home Care and Food & Beverages.</p>
+                    <p>We know it's not easy to stay healthy in a world like ours. It means eating the right things, taking time off, and putting in the hours. It means living in harmony with your mind, body, and soul.</p>
+                    
+                    <div class="about-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">250+</span>
+                            <span class="stat-text">Ayurvedic Products</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">140</span>
+                            <span class="stat-text">Years of Legacy</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">6.9M</span>
+                            <span class="stat-text">Retail Outlets</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">120</span>
+                            <span class="stat-text">Countries</span>
+                        </div>
+                    </div>
+                    
+                    <a href="#" class="btn btn-outline" style="margin-top: 20px;">Know Our Story</a>
+                </div>
+                
+                <div class="about-image">
+                    <img src="https://www.dabur.com/what-we-do.jpg" alt="About Dabur">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brands Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Brands</h2>
+                <p>Dabur presents a range of Herbal & Ayurvedic Personal Care products, created to make you look and feel good</p>
+            </div>
+            
+            <div class="brands-slider">
+                <div class="brands-container">
+                    <div class="brand-slide">
+                        <div class="brand-image">
+                            <img src="https://www.dabur.com/Banner/417/image-thumb__417__galleryCarousel/lal-tail.3d8e3f30.jpg" alt="Dabur Lal Tail">
+                        </div>
+                        <div class="brand-content">
+                            <h3>Dabur Lal Tail</h3>
+                            <p>Your touch + Dabur Lal Tail = One healthy baby. Specially formulated with natural oils to nourish and strengthen your baby's bones and muscles.</p>
+                            <a href="laltail.html" class="laltail">Explore Brand</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Additional brand slides would go here -->
+                </div>
+                
+                <div class="slider-nav">
+                    <div class="slider-dot active"></div>
+                    <div class="slider-dot"></div>
+                    <div class="slider-dot"></div>
+                    <div class="slider-dot"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ayurveda Section -->
+    <section class="section ayurveda">
+        <div class="container">
+            <div class="ayurveda-content">
+                <div class="ayurveda-text">
+                    <h2>Ayurveda & You</h2>
+                    <p>Our curated Collection of Ayurvedic knowledge for you. We at Dabur are working towards helping people lead a healthy and balanced life.</p>
+                    <p>According to the science of Ayurveda, our world is made up of five elements - ether, water, air, earth, and fire. Each of us contains a unique blend of these elements, or doshas - vata, pitta and kapha.</p>
+                    <a href="#" class="btn">Explore Ayurveda</a>
+                </div>
+                
+                <div class="ayurveda-image">
+                    <img src="https://www.dabur.com/static/images/yoga.jpg" alt="Ayurveda">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sustainability Section -->
+    <section class="section sustainability">
+        <div class="container">
+            <div class="section-title">
+                <h2>Sustainability</h2>
+                <p>Dabur has been engaged in community development activities since 1994 and is committed to making a positive contribution to the communities where we source, live, work and sell our products.</p>
+            </div>
+            
+            <div class="sustainability-grid">
+                <div class="sustainability-card">
+                    <div class="sustainability-img">
+                        <img src="https://www.dabur.com/static/images/csr1-d.png" alt="CSR at Dabur">
+                    </div>
+                    <div class="sustainability-content">
+                        <h3>CSR at Dabur</h3>
+                        <p>Our commitment to corporate social responsibility and community development.</p>
+                        <a href="#" class="btn btn-outline" style="margin-top: 15px;">Learn More</a>
+                    </div>
+                </div>
+                
+                <div class="sustainability-card">
+                    <div class="sustainability-img">
+                        <img src="https://www.dabur.com/Banner/413/image-thumb__413__portalCarousel/Three%20wish.5a82e2b1.jpg" alt="Plastic Waste Positive">
+                    </div>
+                    <div class="sustainability-content">
+                        <h3>Plastic Waste Positive</h3>
+                        <p>India's first FMCG company to become plastic waste positive, recycling more than we use.</p>
+                        <a href="#" class="btn btn-outline" style="margin-top: 15px;">Learn More</a>
+                    </div>
+                </div>
+                
+                <div class="sustainability-card">
+                    <div class="sustainability-img">
+                        <img src="https://www.dabur.com/static/images/JoinUs.jpg" alt="Life Cycle Assessment">
+                    </div>
+                    <div class="sustainability-content">
+                        <h3>Life Cycle Assessment</h3>
+                        <p>Evaluating the environmental impact of our products throughout their life cycle.</p>
+                        <a href="#" class="btn btn-outline" style="margin-top: 15px;">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>About Us</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Who We Are</a></li>
+                        <li><a href="#">Our Vision & Mission</a></li>
+                        <li><a href="#">Our Story</a></li>
+                        <li><a href="#">Our Leadership</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Our Brands</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Oral Care</a></li>
+                        <li><a href="#">Hair Care</a></li>
+                        <li><a href="#">Health Supplements</a></li>
+                        <li><a href="#">Foods</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Investors</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Share Information</a></li>
+                        <li><a href="#">Financial Information</a></li>
+                        <li><a href="#">Corporate Governance</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul class="footer-links">
+                        <li>Dabur Registered Office:</li>
+                        <li>8/3, Asaf Ali Road, New Delhi – 110002</li>
+                        <li>Toll Free: 1800-103-1644</li>
+                        <li>Email: corpcomm@dabur.com</li>
+                    </ul>
+                    
+                    <div class="social-links">
+                        <a href="#" class="social-link">f</a>
+                        <a href="#" class="social-link">in</a>
+                        <a href="#" class="social-link">t</a>
+                        <a href="#" class="social-link">yt</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>Copyrights Reserved By Dabur.com</p>
+                <div class="footer-links" style="display: flex; justify-content: center; gap: 20px; margin-top: 10px;">
+                    <a href="Disclaimer.html">Disclaimer</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.querySelector('.mobile-toggle').addEventListener('click', function() {
+            document.querySelector('.nav-menu').classList.toggle('active');
+        });
+
+        // Simple slider functionality
+        const sliderContainer = document.querySelector('.brands-container');
+        const slides = document.querySelectorAll('.brand-slide');
+        const dots = document.querySelectorAll('.slider-dot');
+        let currentSlide = 0;
+
+        function showSlide(n) {
+            if (n >= slides.length) n = 0;
+            if (n < 0) n = slides.length - 1;
+            
+            sliderContainer.style.transform = `translateX(-${n * 100}%)`;
+            
+            // Update active dot
+            dots.forEach(dot => dot.classList.remove('active'));
+            dots[n].classList.add('active');
+            
+            currentSlide = n;
+        }
+
+        // Add click events to dots
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                showSlide(index);
+            });
+        });
+
+        // Auto slide
+        setInterval(() => {
+            showSlide(currentSlide + 1);
+        }, 5000);
+    </script>
+</body>
+</html>
